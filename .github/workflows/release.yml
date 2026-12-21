@@ -1,0 +1,40 @@
+name: Release jar
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  jar:
+    name: Build and attach the plugin jar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          cache: gradle
+      - name: Build
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx3g build
+      - name: Check the version matches the tag
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          test -f "plugin/build/libs/ServerStressTest-${TAG#v}.jar"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd plugin/build/libs
+          # A copy without the version, so .../releases/latest/download/ServerStressTest.jar always works.
+          cp ServerStressTest-*.jar ServerStressTest.jar
+          sha256sum ServerStressTest*.jar > SHA256SUMS.txt
+          gh release upload "${{ github.event.release.tag_name }}" ServerStressTest*.jar SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"

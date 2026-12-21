@@ -1,0 +1,106 @@
+# ServerStressTest configuration.
+# Bots are fake players that only exist inside this server. They never connect
+# anywhere, never show up in the server list ping and are removed after a test.
+# Run tests on a copy of your world if you can.
+
+limits:
+  # Most bots in one test. Can never be set above 500.
+  max-bots: 100
+  # Longest test. Can never be set above 2h. Every test also stops by itself
+  # when its own duration is over.
+  max-duration: 30m
+
+test:
+  # Used when /stresstest start has no profile or duration.
+  default-profile: mixed
+  default-duration: 5m
+  # Measure this long without bots first, to compare against.
+  baseline: 10s
+  # Bots join over this time instead of all at once. At most half the test.
+  ramp: 30s
+  # One measurement window. The report has one row per window.
+  sample-every: 5s
+
+bots:
+  # Bot names are always Bot_<base><number>, for example Bot_Test01.
+  # Only the base can be changed: 1 to 8 letters or digits.
+  name-base: Test
+  # View distance the bots ask for: a number from 2 to 32, or server to use
+  # the server's view distance, like a player with a high setting.
+  view-distance: server
+  # Fire the normal pre login event, so login plugins see the bots join.
+  login-events: true
+  # Hide join, quit, death and advancement messages of bots.
+  quiet-messages: true
+  # Show bot chat to real players. Off: only bots and the console see it.
+  chat-visible-to-players: false
+
+spread:
+  # Space between bots in blocks when they join around the center.
+  # /stresstest start ... radius=N sets the radius directly instead.
+  spacing: 32
+
+profiles:
+  explore:
+    # Turn back at this distance from the center.
+    max-distance: 2000
+    # Share of walks that are sprints, 0 to 1.
+    sprint-chance: 0.7
+  elytra:
+    # Blocks per second. Elytra with rockets is about 30.
+    speed: 30
+    # Flight height (the Nether uses 132).
+    altitude: 180
+  fight:
+    # Spawn a husk to fight when there are no hostile mobs nearby.
+    spawn-mobs-when-none: true
+    max-spawned-per-bot: 3
+  farm:
+    # Look this far from the center for farms and redstone in loaded chunks.
+    search-radius: 128
+  chat:
+    every: 30s
+    commands-every: 90s
+    messages:
+      - hi
+      - is the server lagging?
+      - anyone near spawn?
+      - brb
+      - gg
+      - where do I find iron?
+    # Commands the chat bots run, as a player would type them. Add your own,
+    # for example spawn, home or balance. Bots have no extra permissions.
+    commands:
+      - help
+      - list
+  mixed:
+    # How many of the bots do what, by weight.
+    weights:
+      explore: 30
+      idle: 20
+      build: 15
+      fight: 15
+      farm: 10
+      elytra: 5
+      chat: 5
+
+sampler:
+  # Look at the main thread during ticks to estimate which plugins and which
+  # parts of the server use the tick time. Very light, but can be turned off.
+  enabled: true
+  interval-ms: 10
+
+cleanup:
+  # Put back blocks the bots broke or placed, if nobody changed them since.
+  restore-blocks: true
+  # Remove mobs the fight bots spawned and items the bots dropped.
+  remove-mobs: true
+  remove-drops: true
+  # Delete files other plugins wrote for the bots, for example
+  # plugins/<SomePlugin>/userdata/<bot id>.yml. Only files named after the
+  # ids of this test's bots are touched.
+  other-plugin-files: true
+
+reports:
+  # Folder inside plugins/ServerStressTest for the reports.
+  folder: reports

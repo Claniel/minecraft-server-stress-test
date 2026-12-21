@@ -1,0 +1,14 @@
+name: Idea or feature request
+description: A new profile, a new measurement, a better report.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you test with it?

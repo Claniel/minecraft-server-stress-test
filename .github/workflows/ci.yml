@@ -1,0 +1,159 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1"   # weekly: catches new Paper and Purpur builds
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+          cache: gradle
+      - name: Build both bridges with paperweight, run the unit tests
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx3g build
+      - name: Text rules (no long dashes)
+        run: |
+          if git grep -nP "\x{2014}|\x{2013}| -- " -- . ':!gradlew' ':!gradlew.bat' ':!tests/integration/download_server.py'; then
+            echo "found long dashes"; exit 1
+          fi
+      - name: The jar has both bridges and no extra classes
+        run: |
+          ls -l plugin/build/libs
+          JAR=$(ls plugin/build/libs/ServerStressTest-*.jar)
+          unzip -l "$JAR" | tee jar.txt
+          grep -q "io/github/claniel/stresstest/nms/v1_21_11/NmsBridge.class" jar.txt
+          grep -q "io/github/claniel/stresstest/nms/v26_3/NmsBridge.class" jar.txt
+          grep -q "plugin.yml" jar.txt
+          ! grep -E "net/minecraft|org/bukkit|com/mojang" jar.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plugin
+          path: plugin/build/libs/ServerStressTest-*.jar
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: unit-test-results
+          path: plugin/build/test-results/test/*.xml
+
+  server:
+    name: ${{ matrix.name }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Paper 26.3
+            project: paper
+            version: "26.3"
+            channel: STABLE
+            java: "25"
+            experimental: false
+            folia: false
+            spark: false
+          - name: Paper 1.21.11
+            project: paper
+            version: "1.21.11"
+            channel: STABLE
+            java: "21"
+            experimental: false
+            folia: false
+            spark: false
+          - name: Purpur 26.3 with spark
+            project: purpur
+            version: "26.3"
+            channel: STABLE
+            java: "25"
+            experimental: false
+            folia: false
+            spark: true
+          - name: Purpur 1.21.11
+            project: purpur
+            version: "1.21.11"
+            channel: STABLE
+            java: "21"
+            experimental: false
+            folia: false
+            spark: false
+          - name: Folia 26.3 (must refuse)
+            project: folia
+            version: "26.3"
+            channel: any
+            java: "25"
+            experimental: false
+            folia: true
+            spark: false
+          - name: Paper 26.4.1 alpha (experimental)
+            project: paper
+            version: "26.4.1"
+            channel: any
+            java: "25"
+            experimental: true
+            folia: false
+            spark: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v8
+        with:
+          name: plugin
+          path: plugin-jar
+      - name: Download the server
+        run: |
+          python tests/integration/download_server.py --project ${{ matrix.project }} --version ${{ matrix.version }} --channel ${{ matrix.channel }} --dest "$RUNNER_TEMP/srv"
+          cat "$RUNNER_TEMP/srv/server-meta.json"
+          mkdir -p "$RUNNER_TEMP/srv/plugins"
+          cp plugin-jar/*.jar "$RUNNER_TEMP/srv/plugins/"
+      - name: Add spark
+        if: matrix.spark
+        run: python tests/integration/download_spark.py "$RUNNER_TEMP/srv/plugins"
+      - name: Real server, real bots, checks
+        id: test
+        # The alpha build may break at any time; it reports a warning instead of failing CI.
+        continue-on-error: ${{ matrix.experimental }}
+        run: python tests/integration/run_test.py "$RUNNER_TEMP/srv" "$RUNNER_TEMP/out" ${{ matrix.folia && '--expect-folia-refusal' || '' }} ${{ matrix.spark && '--expect-spark' || '' }}
+      - name: Experimental result
+        if: matrix.experimental && steps.test.outcome == 'failure'
+        run: echo "::warning title=${{ matrix.name }}::The integration test failed on this alpha build."
+      - name: Results in the job summary
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.name }}"
+            echo '```json'
+            cat "$RUNNER_TEMP/out/summary.json" 2>/dev/null || echo "no summary"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.project }}-${{ matrix.version }}
+          path: ${{ runner.temp }}/out

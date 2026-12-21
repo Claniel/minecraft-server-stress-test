@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and test results
+    url: https://github.com/Claniel/minecraft-server-stress-test/discussions
+    about: Ask a question or share what your server handled.

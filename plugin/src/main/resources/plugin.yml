@@ -1,0 +1,18 @@
+name: ServerStressTest
+version: '${version}'
+main: io.github.claniel.stresstest.StressTestPlugin
+api-version: '1.21.11'
+description: Stress test your Minecraft server with fake players and get a lag report.
+website: https://github.com/Claniel/minecraft-server-stress-test
+authors: [Claniel]
+softdepend: [spark]
+# Set so that Folia loads the plugin far enough to print why it does not run there.
+# On Folia the plugin turns itself off right away.
+folia-supported: true
+permissions:
+  serverstresstest.command:
+    description: Use /stresstest to start, stop and inspect stress tests.
+    default: op
+  serverstresstest.notify:
+    description: See the warning bar and messages while a stress test runs.
+    default: op
