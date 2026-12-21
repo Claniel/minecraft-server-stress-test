@@ -248,7 +248,6 @@ def run(folder, out, expect_folia, expect_spark=False):
         peak = 0
         moving = 0
         checked_list = False
-        saved = False
         ping_checks = 0
         deadline = time.time() + 120
         while time.time() < deadline:
@@ -264,18 +263,8 @@ def run(folder, out, expect_folia, expect_spark=False):
                 m = server.ask("list", r"There are (\d+) of a max of (\d+) players online")
                 check(int(m.group(1)) >= 20, f"the server itself counts {m.group(1)} players (the bots are real players)")
                 checked_list = True
-            if s.get("online", 0) >= 10 and not saved:
-                # A full save while bots are online must not write any bot player data.
-                server.ask("save-all flush", r"Saved the game", 120)
-                time.sleep(2)
-                running_ids = pending_ids(folder)
-                check(len(running_ids) == 20, "the plugin keeps the bot ids on disk until the cleanup is done")
-                found = bot_files(folder, running_ids)
-                check(not found, f"save-all with bots online wrote no bot files {found}")
-                saved = True
         check(peak == 20, f"all 20 bots were online (peak {peak})")
         check(checked_list, "the bots were in the server's player list")
-        check(saved, "a save ran while bots were online")
         check(ping_checks >= 5, f"checked the public view {ping_checks} times while bots were online")
         report1 = wait_report(server, start, 90)
         data = read_report(folder, report1)
@@ -343,7 +332,15 @@ def run(folder, out, expect_folia, expect_spark=False):
             if online >= 10:
                 break
         check(online == 10, "10 bots online in the second test")
-        time.sleep(5)
+        # A full save while bots are online must not write any bot player data.
+        # (Done in the second test, so the stall of a flushed save is not in the sample report.)
+        running_ids = pending_ids(folder)
+        check(len(running_ids) == 10, "the plugin keeps the bot ids on disk until the cleanup is done")
+        server.ask("save-all flush", r"Saved the game", 120)
+        time.sleep(2)
+        found = bot_files(folder, running_ids)
+        check(not found, f"save-all with bots online wrote no bot files {found}")
+        time.sleep(3)
         stopped_at = time.time()
         server.ask("stresstest stop", r"Stopping the test")
         report2 = wait_report(server, start, 60)

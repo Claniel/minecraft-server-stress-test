@@ -35,6 +35,8 @@ import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -337,7 +339,7 @@ public final class TestRun implements RunContext {
         int x = centerX + (int) Math.floor(p[0]);
         int z = centerZ + (int) Math.floor(p[1]);
         pending++;
-        world.getChunkAtAsync(x >> 4, z >> 4, true).whenComplete((chunk, error) -> {
+        world.getChunkAtAsync(x >> 4, z >> 4, true).orTimeout(30, TimeUnit.SECONDS).whenComplete((chunk, error) -> {
             Runnable join = () -> {
                 pending--;
                 if (phase != Phase.BOTS) {
@@ -346,7 +348,10 @@ public final class TestRun implements RunContext {
                 if (error != null || chunk == null) {
                     failed++;
                     bot.left = true;
-                    bot.leftReason = "spawn chunk did not load";
+                    bot.leftReason = error instanceof TimeoutException ? "spawn chunk did not load in 30s" : "spawn chunk did not load";
+                    if (failed == 1) {
+                        plugin.getLogger().warning("Bot " + bot.name + " could not join: " + bot.leftReason + ".");
+                    }
                     return;
                 }
                 join(bot, x, z);
@@ -910,6 +915,14 @@ public final class TestRun implements RunContext {
 
     public int lost() {
         return lost;
+    }
+
+    public int pending() {
+        return pending;
+    }
+
+    public int failed() {
+        return failed;
     }
 
     public String endReason() {

@@ -69,7 +69,7 @@ jobs:
             java: "25"
             experimental: false
             folia: false
-            spark: false
+            spark: true
           - name: Paper 1.21.11
             project: paper
             version: "1.21.11"
@@ -77,8 +77,8 @@ jobs:
             java: "21"
             experimental: false
             folia: false
-            spark: false
-          - name: Purpur 26.3 with spark
+            spark: true
+          - name: Purpur 26.3
             project: purpur
             version: "26.3"
             channel: STABLE
@@ -93,7 +93,7 @@ jobs:
             java: "21"
             experimental: false
             folia: false
-            spark: false
+            spark: true
           - name: Folia 26.3 (must refuse)
             project: folia
             version: "26.3"
@@ -129,9 +129,6 @@ jobs:
           cat "$RUNNER_TEMP/srv/server-meta.json"
           mkdir -p "$RUNNER_TEMP/srv/plugins"
           cp plugin-jar/*.jar "$RUNNER_TEMP/srv/plugins/"
-      - name: Add spark
-        if: matrix.spark
-        run: python tests/integration/download_spark.py "$RUNNER_TEMP/srv/plugins"
       - name: Real server, real bots, checks
         id: test
         # The alpha build may break at any time; it reports a warning instead of failing CI.

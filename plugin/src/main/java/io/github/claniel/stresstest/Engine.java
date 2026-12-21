@@ -48,6 +48,13 @@ public final class Engine {
     private final TickClock clock = new TickClock();
     private Notices notices;
     private volatile TestRun run;
+    /**
+     * Bots of earlier tests. The server caches its status (with the player sample)
+     * for a few seconds, so bots that just left can still be in it.
+     */
+    private final java.util.Set<UUID> pastBots = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private final java.util.Set<String> pastNames = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private volatile long pastNamesUntil;
     private Report lastReport;
     private String lastReportName;
 
@@ -113,12 +120,12 @@ public final class Engine {
 
     boolean isBot(UUID id) {
         TestRun r = run;
-        return r != null && r.isBot(id);
+        return r != null && r.isBot(id) || pastBots.contains(id);
     }
 
     boolean isBotName(String name) {
         TestRun r = run;
-        return r != null && r.isBotName(name);
+        return r != null && r.isBotName(name) || System.currentTimeMillis() < pastNamesUntil && pastNames.contains(name);
     }
 
     /** Starts a test, or returns why it cannot start. */
@@ -176,6 +183,17 @@ public final class Engine {
     // ---- After a test ----
 
     private void finished(TestRun r) {
+        // Bot ids are random and never used by players, so they can be kept for good.
+        if (pastBots.size() < 100_000) {
+            for (Bot b : r.bots()) {
+                pastBots.add(b.id);
+            }
+        }
+        pastNames.clear();
+        for (Bot b : r.bots()) {
+            pastNames.add(b.name);
+        }
+        pastNamesUntil = System.currentTimeMillis() + 60_000;
         MainThreadSampler sampler = r.sampler();
         if (sampler != null) {
             sampler.stop();
