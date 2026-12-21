@@ -80,7 +80,7 @@ The bots are server side players. The server runs its normal code for them: logi
 
 Every 5 seconds the plugin writes one sample:
 
-- **MSPT** (milliseconds per tick: mean, 95th percentile and slowest tick) and **TPS**, from Paper's tick events. If spark is installed, its MSPT, TPS and CPU numbers are added.
+- **MSPT** (milliseconds per tick: mean, 95th percentile and slowest tick) and **TPS**, from Paper's tick events. spark's MSPT, TPS and CPU numbers are added too (spark comes with Paper and Purpur, or as a plugin).
 - **Loaded chunks**, **new chunks generated**, **entities** and **block entities** in all worlds.
 - **Memory**: used and maximum Java heap.
 - **Bots**: how many are online, how fast they move, how often they wait for terrain to load, blocks they changed and packets the server sent to them.
@@ -170,7 +170,7 @@ Install it on the backend server you want to test. Bots exist only on that serve
 Start with your usual player count, then double it. Use `ramp=` to add bots slowly, so the report shows where the server starts to fall behind.
 
 **Does it work with spark?**
-Yes. If spark is installed, its numbers are added to every sample. Run `/spark profiler start` during a test for a full profile.
+Yes. spark comes with Paper and Purpur, and its numbers are added to every sample. Run `/spark profiler start` during a test for a full profile.
 
 **Where do the hints come from?**
 From the numbers of the test, with links to the [optimization guide](https://claniel.github.io/minecraft-server-optimization/). Nothing is downloaded; the plugin works offline.

@@ -91,6 +91,10 @@ public final class NmsBridge implements BotBridge {
             throw e;
         }
         connection.entityId = player.getId();
+        // A real client answers the first teleport only after the server has ticked the
+        // player at least once, which sets the "last good" position. Set it now, or the
+        // first answer (since 26.1 it carries a position) looks like a jump from 0, 0, 0.
+        player.connection.resetPosition();
         // What the client sends once the world has loaded on screen.
         player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
         return player.getBukkitEntity();
@@ -133,7 +137,13 @@ public final class NmsBridge implements BotBridge {
             return new ClientUpdate(false, false, 0, 0, 0, true);
         }
         boolean teleported = false;
-        for (Integer id = connection.teleports.poll(); id != null; id = connection.teleports.poll()) {
+        // Only the teleports that were waiting when this tick started. A teleport that
+        // the server sends while handling an answer is answered next tick, like a client would.
+        for (int waiting = connection.teleports.size(); waiting > 0; waiting--) {
+            Integer id = connection.teleports.poll();
+            if (id == null) {
+                break;
+            }
             listener.handleAcceptTeleportPacket(Compat.acceptTeleport(id, player));
             teleported = true;
         }

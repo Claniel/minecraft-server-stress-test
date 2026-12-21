@@ -9,7 +9,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - `/stresstest start <bots> [profile] [duration]` with `radius=`, `spacing=`, `world=`, `center=`, `ramp=` and `baseline=`, plus `stop`, `status`, `report`, `profiles` and `reload`.
 - Bots as real server side players with an in memory connection, for Paper and Purpur 26.3 and 1.21.11.
 - Profiles: idle, explore, elytra, build, fight, farm, chat and mixed.
-- Samples every 5 seconds: MSPT, TPS, chunks, new chunks, entities, block entities, memory, bot movement, plus spark numbers when spark is installed.
+- Samples every 5 seconds: MSPT, TPS, chunks, new chunks, entities, block entities, memory, bot movement, plus spark's MSPT, TPS and CPU numbers (spark comes with Paper and Purpur).
 - A main thread sampler that shows which plugins and which parts of the server use the tick time.
 - Markdown and JSON reports with the bot count where MSPT went over 50 ms and hints that link to the optimization guide.
 - Cleanup of bot files, name cache entries, scoreboard entries, spawned mobs, drops and changed blocks, also after a crash.
