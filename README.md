@@ -129,7 +129,7 @@ What stays: newly generated chunks, and data other plugins keep in a database (f
 | Paper 26.3 (Java 25) | Supported, tested in CI |
 | Paper 1.21.11 (Java 21) | Supported, tested in CI |
 | Purpur 26.3 and 1.21.11 | Supported, tested in CI |
-| Paper 26.4.1 (alpha) | Runs with the 26.3 bridge and a warning, tested in CI as experimental |
+| Paper 26.4.1 (alpha) | Not supported yet. The plugin tries the 26.3 bridge with a warning; if it does not fit, the test ends with a clear message. CI runs it as an experimental job. |
 | Folia | Not supported. The plugin turns itself off with a message (checked in CI). |
 | Spigot, CraftBukkit | Not supported. The plugin turns itself off with a message. |
 

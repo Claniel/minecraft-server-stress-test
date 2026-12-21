@@ -340,7 +340,7 @@ public final class TestRun implements RunContext {
         int z = centerZ + (int) Math.floor(p[1]);
         pending++;
         world.getChunkAtAsync(x >> 4, z >> 4, true).orTimeout(30, TimeUnit.SECONDS).whenComplete((chunk, error) -> {
-            Runnable join = () -> {
+            Runnable join = () -> guarded(bot, () -> {
                 pending--;
                 if (phase != Phase.BOTS) {
                     return;
@@ -355,7 +355,7 @@ public final class TestRun implements RunContext {
                     return;
                 }
                 join(bot, x, z);
-            };
+            });
             if (Bukkit.isPrimaryThread()) {
                 join.run();
             } else {
@@ -366,6 +366,36 @@ public final class TestRun implements RunContext {
                 }
             }
         });
+    }
+
+    /**
+     * Runs a join step and reports what goes wrong. Without this an error in a
+     * future callback would vanish without a trace.
+     */
+    private void guarded(Bot bot, Runnable step) {
+        try {
+            step.run();
+        } catch (RuntimeException | LinkageError e) {
+            failed++;
+            bot.left = true;
+            bot.leftReason = "could not join: " + e.getClass().getSimpleName();
+            if (failed == 1) {
+                plugin.getLogger().log(java.util.logging.Level.WARNING, "Bot " + bot.name + " could not join", e);
+            }
+            if (e instanceof LinkageError) {
+                bridgeBroken(e);
+            }
+        }
+    }
+
+    /** The bot bridge does not fit this server build: end the test with a clear reason. */
+    private void bridgeBroken(Throwable e) {
+        if (phase != Phase.BOTS) {
+            return;
+        }
+        plugin.getLogger().severe("The bot bridge does not work on this server build (" + e.getClass().getSimpleName()
+                + "). This Minecraft version is not supported yet. Ending the test.");
+        finish("this server version is not supported yet (" + e.getClass().getSimpleName() + ")", false);
     }
 
     static Location safeSpot(World world, int x, int z) {
@@ -394,6 +424,13 @@ public final class TestRun implements RunContext {
             bot.left = true;
             bot.leftReason = "could not join: " + e.getClass().getSimpleName();
             plugin.getLogger().warning("Bot " + bot.name + " could not join: " + e);
+            return;
+        } catch (LinkageError e) {
+            failed++;
+            bot.left = true;
+            bot.leftReason = "could not join: " + e.getClass().getSimpleName();
+            plugin.getLogger().log(java.util.logging.Level.WARNING, "Bot " + bot.name + " could not join", e);
+            bridgeBroken(e);
             return;
         }
         bot.player = player;
