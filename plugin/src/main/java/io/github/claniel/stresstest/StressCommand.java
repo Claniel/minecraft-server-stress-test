@@ -155,8 +155,8 @@ final class StressCommand {
                     s.entities(), s.memoryUsedMb()));
         }
         to.sendMessage(Component.text(String.format(Locale.ROOT,
-                "status running=true phase=%s online=%d joined=%d refused=%d lost=%d moving=%d chunks=%d newChunks=%d",
-                phase, online, r.joined(), r.refused(), r.lost(), moving, chunks, r.totalNewChunks()), NamedTextColor.DARK_GRAY));
+                "status running=true phase=%s online=%d joined=%d pending=%d refused=%d failed=%d lost=%d moving=%d chunks=%d newChunks=%d",
+                phase, online, r.joined(), r.pending(), r.refused(), r.failed(), r.lost(), moving, chunks, r.totalNewChunks()), NamedTextColor.DARK_GRAY));
         return Command.SINGLE_SUCCESS;
     }
 

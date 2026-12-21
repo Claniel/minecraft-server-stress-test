@@ -77,7 +77,7 @@ class ReportWriterTest {
         for (String text : new String[] {ReportWriter.markdown(r), ReportWriter.json(r)}) {
             assertFalse(text.contains("\u2014"));
             assertFalse(text.contains("\u2013"));
-            assertFalse(text.contains(" -- "));
+            assertFalse(text.contains(" -" + "- "));
         }
     }
 

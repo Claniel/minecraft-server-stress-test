@@ -1,10 +1,10 @@
-val paperApi: String by project
+val paperApi = providers.gradleProperty("paperApi").get()
 
 // Local builds can skip the server internals: -PskipNms builds and tests
 // everything else without the paperweight setup (which needs about 4 GB of RAM).
 val skipNms = providers.gradleProperty("skipNms").isPresent
 
-val bundled: Configuration by configurations.creating {
+val bundled = configurations.create("bundled") {
     isTransitive = false
 }
 
@@ -21,8 +21,9 @@ dependencies {
 
     bundled(project(":bridge"))
     if (!skipNms) {
-        bundled(project(":nms:v1_21_11"))
-        bundled(project(":nms:v26_3"))
+        // The Mojang mapped jars: Paper runs with Mojang names, so nothing is remapped.
+        bundled(project(":nms:v1_21_11", configuration = "runtimeElements"))
+        bundled(project(":nms:v26_3", configuration = "runtimeElements"))
     }
 }
 
