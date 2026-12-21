@@ -128,13 +128,27 @@ public final class ReportWriter {
 
         md.append("## Over time\n\n");
         md.append("One row per sample. The bar is the mean MSPT, a full bar is 50 ms.\n\n");
+        boolean spark = r.samples().stream().anyMatch(s -> s.sparkMspt() >= 0);
+        if (spark) {
+            md.append("The spark columns are spark's own 10 second MSPT mean and the CPU use of the server process.\n\n");
+        }
         md.append("```text\n");
-        md.append(String.format(Locale.ROOT, "%6s %5s %7s %7s %6s %7s %8s %6s  %s%n", "time", "bots", "mspt", "p95", "tps", "chunks", "entities", "new", "mspt"));
+        md.append(String.format(Locale.ROOT, "%6s %5s %7s %7s %6s %7s %8s %6s", "time", "bots", "mspt", "p95", "tps", "chunks", "entities", "new"));
+        if (spark) {
+            md.append(String.format(Locale.ROOT, " %7s %5s", "spark", "cpu"));
+        }
+        md.append(String.format(Locale.ROOT, "  %s%n", "mspt"));
         for (Sample s : r.samples()) {
             int bar = (int) Math.round(Math.min(s.mspt(), 50) / 50.0 * 20);
             String over = s.mspt() > 50 ? "!" : "";
-            md.append(String.format(Locale.ROOT, "%5.0fs %5d %7.2f %7.2f %6.2f %7d %8d %6d  %s%s%n", s.t(), s.bots(), s.mspt(), s.msptP95(), s.tps(),
-                    s.chunks(), s.entities(), s.newChunks(), "#".repeat(bar) + ".".repeat(20 - bar), over));
+            md.append(String.format(Locale.ROOT, "%5.0fs %5d %7.2f %7.2f %6.2f %7d %8d %6d", s.t(), s.bots(), s.mspt(), s.msptP95(), s.tps(),
+                    s.chunks(), s.entities(), s.newChunks()));
+            if (spark) {
+                md.append(String.format(Locale.ROOT, " %7s %5s",
+                        s.sparkMspt() >= 0 ? String.format(Locale.ROOT, "%.2f", s.sparkMspt()) : "",
+                        s.sparkCpu() >= 0 ? Math.round(s.sparkCpu() * 100) + "%" : ""));
+            }
+            md.append("  ").append("#".repeat(bar)).append(".".repeat(20 - bar)).append(over).append('\n');
         }
         md.append("```\n\n");
 
@@ -159,9 +173,13 @@ public final class ReportWriter {
 
         md.append("## Hints\n\n");
         for (Hints.Hint h : r.hints()) {
-            md.append("- **").append(h.title()).append(".** ").append(h.text()).append('\n');
+            String title = h.title();
+            boolean ends = title.endsWith(".") || title.endsWith("?") || title.endsWith("!");
+            md.append("- **").append(title).append(ends ? "** " : ".** ").append(h.text()).append('\n');
         }
         md.append("\nMore help: [Minecraft server optimization guide](").append(r.guideUrl()).append(").\n\n");
+
+        appendBots(md, r.test());
 
         md.append("## Cleanup\n\n");
         Map<String, Object> c = r.cleanup();
@@ -181,5 +199,28 @@ public final class ReportWriter {
 
     private static void row(StringBuilder md, String key, String value) {
         md.append("| ").append(key).append(" | ").append(value.replace("|", "/")).append(" |\n");
+    }
+
+    /** One row per bot: what it did and why it left. */
+    private static void appendBots(StringBuilder md, Map<String, Object> test) {
+        if (!(test.get("bots") instanceof List<?> bots) || bots.isEmpty()) {
+            return;
+        }
+        md.append("## Bots\n\n");
+        md.append("| Bot | Profile | Moved (blocks) | Deaths | Waiting for terrain | Left |\n|---|---|---:|---:|---:|---|\n");
+        for (Object o : bots) {
+            if (!(o instanceof Map<?, ?> b)) {
+                continue;
+            }
+            Object waiting = b.get("waitingShare");
+            String wait = waiting instanceof Number n ? String.format(Locale.ROOT, "%.1f%%", n.doubleValue() * 100) : "";
+            Object left = b.get("left");
+            Object joined = b.get("joined");
+            String why = left != null ? left.toString() : Boolean.FALSE.equals(joined) ? "did not join" : "at the end";
+            md.append("| ").append(b.get("name")).append(" | ").append(b.get("profile")).append(" | ")
+                    .append(b.get("movedBlocks")).append(" | ").append(b.get("deaths")).append(" | ")
+                    .append(wait).append(" | ").append(why).append(" |\n");
+        }
+        md.append('\n');
     }
 }

@@ -6,8 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.github.claniel.stresstest.metrics.Sample;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,6 +71,40 @@ class ReportWriterTest {
         assertTrue(md.contains("MSPT first went over 50 ms at **100 bots**"));
         assertTrue(md.contains("| SlowPlugin | 30.0% |"));
         assertTrue(md.contains("(https://claniel.github.io/minecraft-server-optimization/)"));
+    }
+
+    @Test
+    void markdownHasBotsSparkAndCleanHintTitles() {
+        Report base = report();
+        List<Sample> withSpark = new ArrayList<>();
+        for (Sample s : base.samples()) {
+            withSpark.add(new Sample(s.t(), s.phase(), s.bots(), s.players(), s.ticks(), s.mspt(), s.msptP95(),
+                    s.msptMax(), s.tps(), s.chunks(), s.entities(), s.blockEntities(), s.memoryUsedMb(), s.memoryMaxMb(),
+                    s.newChunks(), s.blockChanges(), s.packetsPerSecond(), s.botSpeed(), s.waitingBots(), s.overheadMs(),
+                    s.mspt() + 0.25, 20, 0.42));
+        }
+        Map<String, Object> test = new LinkedHashMap<>(base.test());
+        Map<String, Object> bot = new LinkedHashMap<>();
+        bot.put("name", "Bot_Test01");
+        bot.put("profile", "explore");
+        bot.put("joined", true);
+        bot.put("movedBlocks", 250.1);
+        bot.put("deaths", 1);
+        bot.put("waitingShare", 0.012);
+        bot.put("left", null);
+        test.put("bots", List.of(bot));
+        Report r = new Report(base.pluginVersion(), base.server(), test, withSpark, base.analysis(), base.samplerSamples(),
+                base.samplerIntervalMs(), base.plugins(), base.parts(), base.cleanup(),
+                List.of(new Hints.Hint("profile", "Want more detail?", "Run a profiler.")), base.guideUrl());
+        String md = ReportWriter.markdown(r);
+        assertTrue(md.contains("  spark   cpu"), md);
+        assertTrue(md.contains("   5.25   42%"), md);
+        assertTrue(md.contains("| Bot_Test01 | explore | 250.1 | 1 | 1.2% | at the end |"), md);
+        assertTrue(md.contains("- **Want more detail?** Run a profiler."), md);
+        assertFalse(md.contains("?."), md);
+
+        String plain = ReportWriter.markdown(base);
+        assertFalse(plain.contains("spark   cpu"), "no spark columns without spark numbers");
     }
 
     @Test
