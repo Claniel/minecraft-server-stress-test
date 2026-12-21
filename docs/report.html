@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample stress test report: Paper 26.3, 20 bots</title>
+<meta name="description" content="A real report from the Minecraft server stress test plugin: The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).">
+<link rel="canonical" href="https://claniel.github.io/minecraft-server-stress-test/report.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sample stress test report: Paper 26.3, 20 bots">
+<meta property="og:description" content="The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).">
+<meta property="og:url" content="https://claniel.github.io/minecraft-server-stress-test/report.html">
+<meta property="og:image" content="https://claniel.github.io/minecraft-server-stress-test/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="./">ServerStressTest</a><nav><a href="./#install">Install</a><a href="./#profiles">Profiles</a><a href="./#safety">Safety</a><a href="https://github.com/Claniel/minecraft-server-stress-test">GitHub</a></nav></header>
+<main class="wrap report">
+<p class="eyebrow">Sample report</p>
+<h1>Sample stress test report: Paper 26.3, 20 bots</h1>
+<p class="lead">The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).</p>
+<p class="muted">This is exactly what the plugin wrote at the end of a CI run on a GitHub Actions runner (4 CPU threads, Java 25, a fresh world). Your server will show different numbers. Files: <a href="demo/report.md">report.md</a>, <a href="demo/report.json">report.json</a>.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">MSPT and bots over time</title>
+<desc id="d">The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).</desc>
+<rect width="880" height="360" rx="14" fill="#0f1512"/>
+<text x="64" y="30" fill="#e8efe9" font-size="17" font-weight="700">Paper 26.3: 20 bots, mixed profile</text>
+<text x="816" y="30" fill="#9db0a4" font-size="13" text-anchor="end">real CI run, one point every 5 s</text>
+<line x1="64" y1="294.0" x2="816" y2="294.0" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="298.0" fill="#9db0a4" font-size="12" text-anchor="end">0</text>
+<text x="824" y="298.0" fill="#5aa9e6" font-size="12">0</text>
+<line x1="64" y1="246.4" x2="816" y2="246.4" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="250.4" fill="#9db0a4" font-size="12" text-anchor="end">12</text>
+<text x="824" y="250.4" fill="#5aa9e6" font-size="12">5</text>
+<line x1="64" y1="198.8" x2="816" y2="198.8" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="202.8" fill="#9db0a4" font-size="12" text-anchor="end">24</text>
+<text x="824" y="202.8" fill="#5aa9e6" font-size="12">10</text>
+<line x1="64" y1="151.2" x2="816" y2="151.2" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="155.2" fill="#9db0a4" font-size="12" text-anchor="end">36</text>
+<text x="824" y="155.2" fill="#5aa9e6" font-size="12">15</text>
+<line x1="64" y1="103.6" x2="816" y2="103.6" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="107.6" fill="#9db0a4" font-size="12" text-anchor="end">48</text>
+<text x="824" y="107.6" fill="#5aa9e6" font-size="12">20</text>
+<line x1="64" y1="56.0" x2="816" y2="56.0" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="60.0" fill="#9db0a4" font-size="12" text-anchor="end">60</text>
+<text x="824" y="60.0" fill="#5aa9e6" font-size="12">25</text>
+<text x="56" y="44" fill="#9db0a4" font-size="12" text-anchor="end">ms</text>
+<text x="824" y="44" fill="#5aa9e6" font-size="12">bots</text>
+<text x="64.0" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">0s</text>
+<text x="171.3" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">10s</text>
+<text x="278.6" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">20s</text>
+<text x="385.8" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">30s</text>
+<text x="493.1" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">40s</text>
+<text x="600.4" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">50s</text>
+<text x="707.7" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">60s</text>
+<text x="814.9" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">70s</text>
+<rect x="64" y="56" width="107.3" height="238" fill="#ffffff" opacity="0.035"/>
+<text x="70" y="72" fill="#9db0a4" font-size="12">no bots</text>
+<polygon points="64.0,294.0 64.0,294.0 117.6,294.0 117.6,294.0 171.3,294.0 171.3,255.9 226.0,255.9 226.0,227.4 279.6,227.4 279.6,189.3 334.3,189.3 334.3,160.7 388.0,160.7 388.0,132.2 442.7,132.2 442.7,103.6 496.3,103.6 496.3,103.6 551.0,103.6 551.0,103.6 604.7,103.6 604.7,103.6 659.4,103.6 659.4,103.6 713.0,103.6 713.0,103.6 767.7,103.6 767.7,103.6 816.0,103.6 816.0,294.0" fill="#5aa9e6" opacity="0.16"/>
+<polyline points="64.0,294.0 117.6,294.0 117.6,294.0 171.3,294.0 171.3,255.9 226.0,255.9 226.0,227.4 279.6,227.4 279.6,189.3 334.3,189.3 334.3,160.7 388.0,160.7 388.0,132.2 442.7,132.2 442.7,103.6 496.3,103.6 496.3,103.6 551.0,103.6 551.0,103.6 604.7,103.6 604.7,103.6 659.4,103.6 659.4,103.6 713.0,103.6 713.0,103.6 767.7,103.6 767.7,103.6 816.0,103.6" fill="none" stroke="#5aa9e6" stroke-width="2" opacity="0.8"/>
+<line x1="64" y1="95.7" x2="816" y2="95.7" stroke="#ef6f5e" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="810" y="89.7" fill="#ef6f5e" font-size="12" text-anchor="end">50 ms = 20 TPS limit</text>
+<polyline points="117.6,263.4 171.3,290.8 226.0,117.1 279.6,158.5 334.3,181.7 388.0,204.5 442.7,169.8 496.3,213.2 551.0,202.0 604.7,189.6 659.4,200.1 713.0,209.0 767.7,208.1 816.0,209.3" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="117.6,284.3 171.3,291.5 226.0,238.2 279.6,219.6 334.3,235.8 388.0,237.5 442.7,224.2 496.3,239.1 551.0,224.2 604.7,222.0 659.4,227.0 713.0,225.1 767.7,227.7 816.0,235.5" fill="none" stroke="#7fdc6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="337" width="14" height="4" rx="2" fill="#7fdc6a"/>
+<text x="84" y="343" fill="#e8efe9" font-size="12">MSPT mean</text>
+<rect x="194" y="337" width="14" height="4" rx="2" fill="#f2c14e"/>
+<text x="214" y="343" fill="#e8efe9" font-size="12">MSPT p95</text>
+<rect x="324" y="337" width="14" height="4" rx="2" fill="#5aa9e6"/>
+<text x="344" y="343" fill="#e8efe9" font-size="12">bots online</text>
+</svg>
+</div>
+<h2>Test</h2>
+<table><thead><tr><th style="text-align:left"></th><th style="text-align:left"></th></tr></thead><tbody>
+<tr><td style="text-align:left">Server</td><td style="text-align:left">Paper 26.3</td></tr>
+<tr><td style="text-align:left">Profile</td><td style="text-align:left">mixed (5 idle, 5 explore, 1 elytra, 4 build, 3 fight, 2 farm)</td></tr>
+<tr><td style="text-align:left">Duration</td><td style="text-align:left">1m, bots joined over 30s, 10s without bots first</td></tr>
+<tr><td style="text-align:left">Area</td><td style="text-align:left">world world, around 0, 0, radius 81 blocks</td></tr>
+<tr><td style="text-align:left">View and simulation distance</td><td style="text-align:left">10 and 10</td></tr>
+<tr><td style="text-align:left">Bots</td><td style="text-align:left">20 joined, 0 refused, 0 lost</td></tr>
+<tr><td style="text-align:left">Ended</td><td style="text-align:left">time is up</td></tr>
+</tbody></table>
+<h2>Summary</h2>
+<table><thead><tr><th style="text-align:left">Measure</th><th style="text-align:right">Without bots</th><th style="text-align:right">With bots</th></tr></thead><tbody>
+<tr><td style="text-align:left">MSPT, mean</td><td style="text-align:right">1.59 ms</td><td style="text-align:right">16.24 ms</td></tr>
+<tr><td style="text-align:left">MSPT, p95 of the worst window</td><td style="text-align:right"></td><td style="text-align:right">44.59 ms</td></tr>
+<tr><td style="text-align:left">Slowest tick</td><td style="text-align:right"></td><td style="text-align:right">292.25 ms</td></tr>
+<tr><td style="text-align:left">TPS</td><td style="text-align:right">20.0</td><td style="text-align:right">19.0 lowest</td></tr>
+<tr><td style="text-align:left">Most bots online</td><td style="text-align:right"></td><td style="text-align:right">20</td></tr>
+<tr><td style="text-align:left">Loaded chunks, peak</td><td style="text-align:right"></td><td style="text-align:right">2088</td></tr>
+<tr><td style="text-align:left">Entities, peak</td><td style="text-align:right"></td><td style="text-align:right">578</td></tr>
+<tr><td style="text-align:left">Heap used, peak</td><td style="text-align:right"></td><td style="text-align:right">1708 of 3072 MB</td></tr>
+<tr><td style="text-align:left">New chunks generated</td><td style="text-align:right"></td><td style="text-align:right">2634</td></tr>
+<tr><td style="text-align:left">Blocks changed by bots</td><td style="text-align:right"></td><td style="text-align:right">161</td></tr>
+<tr><td style="text-align:left">Bots waiting for terrain</td><td style="text-align:right"></td><td style="text-align:right">0.0%</td></tr>
+<tr><td style="text-align:left">Bot logic, per tick</td><td style="text-align:right"></td><td style="text-align:right">0.338 ms</td></tr>
+</tbody></table>
+<h2>Where the tick time went</h2>
+<p class="muted">Estimated from 1910 looks at the main thread during ticks (every 10 ms).</p>
+<div class="two"><table><thead><tr><th style="text-align:left">Part of the server</th><th style="text-align:right">Share</th></tr></thead><tbody>
+<tr><td style="text-align:left">chunk system</td><td style="text-align:right">21.2%</td></tr>
+<tr><td style="text-align:left">chunk ticks and mob spawning</td><td style="text-align:right">17.5%</td></tr>
+<tr><td style="text-align:left">entities</td><td style="text-align:right">16.6%</td></tr>
+<tr><td style="text-align:left">players</td><td style="text-align:right">11.8%</td></tr>
+<tr><td style="text-align:left">mob AI and pathfinding</td><td style="text-align:right">11.7%</td></tr>
+<tr><td style="text-align:left">other server work</td><td style="text-align:right">11.6%</td></tr>
+<tr><td style="text-align:left">redstone</td><td style="text-align:right">3.5%</td></tr>
+<tr><td style="text-align:left">block entities</td><td style="text-align:right">2.4%</td></tr>
+<tr><td style="text-align:left">bot simulation (this plugin)</td><td style="text-align:right">2.2%</td></tr>
+<tr><td style="text-align:left">entity tracking</td><td style="text-align:right">1.0%</td></tr>
+<tr><td style="text-align:left">world generation</td><td style="text-align:right">0.5%</td></tr>
+<tr><td style="text-align:left">network</td><td style="text-align:right">0.1%</td></tr>
+</tbody></table><table><thead><tr><th style="text-align:left">Plugin</th><th style="text-align:right">Share</th></tr></thead><tbody>
+<tr><td style="text-align:left">none</td><td style="text-align:right"></td></tr>
+</tbody></table></div>
+<h2>Hints</h2>
+<ul class="hints"><li><strong>About 68% of the tick time was still free.</strong> The mean tick took 16.24 ms of the 50 ms budget with 20 bots. Try a larger count to find the limit.</li>
+<li><strong>Chunk generation is a big cost.</strong> 2634 new chunks were generated and bots waited for terrain 0% of the time. Pre-generate the world (for example with Chunky) and set a world border.</li>
+<li><strong>Simulation distance 10.</strong> Chunks this close to a player tick: mobs, crops and redstone. 4 to 6 saves a lot of tick time.</li>
+<li><strong>Entities took 28% of the tick.</strong> Lower entity activation ranges and mob caps, and look for mob farms with too many mobs.</li>
+<li><strong>Want more detail?</strong> spark is installed: run /spark profiler start before the next test and /spark profiler stop after it.</li></ul>
+<h2>Every sample</h2>
+<div class="scroll"><table><thead><tr><th style="text-align:right">Time</th><th style="text-align:left">Phase</th><th style="text-align:right">Bots</th><th style="text-align:right">MSPT</th><th style="text-align:right">p95</th><th style="text-align:right">TPS</th><th style="text-align:right">Chunks</th><th style="text-align:right">Entities</th><th style="text-align:right">New chunks</th><th style="text-align:right">Blocks</th><th style="text-align:right">spark MSPT</th><th style="text-align:right">CPU</th></tr></thead><tbody>
+<tr><td style="text-align:right">5s</td><td style="text-align:left">baseline</td><td style="text-align:right">0</td><td style="text-align:right">2.44</td><td style="text-align:right">7.71</td><td style="text-align:right">20.0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">2.44</td><td style="text-align:right">8%</td></tr>
+<tr><td style="text-align:right">10s</td><td style="text-align:left">baseline</td><td style="text-align:right">0</td><td style="text-align:right">0.63</td><td style="text-align:right">0.8</td><td style="text-align:right">20.0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0</td><td style="text-align:right">0.67</td><td style="text-align:right">5%</td></tr>
+<tr><td style="text-align:right">15s</td><td style="text-align:left">bots</td><td style="text-align:right">4</td><td style="text-align:right">14.07</td><td style="text-align:right">44.59</td><td style="text-align:right">19.0</td><td style="text-align:right">69</td><td style="text-align:right">34</td><td style="text-align:right">68</td><td style="text-align:right">0</td><td style="text-align:right">7.08</td><td style="text-align:right">32%</td></tr>
+<tr><td style="text-align:right">20s</td><td style="text-align:left">bots</td><td style="text-align:right">7</td><td style="text-align:right">18.75</td><td style="text-align:right">34.17</td><td style="text-align:right">20.0</td><td style="text-align:right">245</td><td style="text-align:right">138</td><td style="text-align:right">176</td><td style="text-align:right">2</td><td style="text-align:right">16.23</td><td style="text-align:right">71%</td></tr>
+<tr><td style="text-align:right">25s</td><td style="text-align:left">bots</td><td style="text-align:right">11</td><td style="text-align:right">14.68</td><td style="text-align:right">28.3</td><td style="text-align:right">20.0</td><td style="text-align:right">485</td><td style="text-align:right">221</td><td style="text-align:right">240</td><td style="text-align:right">14</td><td style="text-align:right">16.68</td><td style="text-align:right">73%</td></tr>
+<tr><td style="text-align:right">30s</td><td style="text-align:left">bots</td><td style="text-align:right">14</td><td style="text-align:right">14.24</td><td style="text-align:right">22.57</td><td style="text-align:right">20.0</td><td style="text-align:right">713</td><td style="text-align:right">245</td><td style="text-align:right">228</td><td style="text-align:right">17</td><td style="text-align:right">14.47</td><td style="text-align:right">62%</td></tr>
+<tr><td style="text-align:right">35s</td><td style="text-align:left">bots</td><td style="text-align:right">17</td><td style="text-align:right">17.6</td><td style="text-align:right">31.3</td><td style="text-align:right">19.99</td><td style="text-align:right">1012</td><td style="text-align:right">387</td><td style="text-align:right">299</td><td style="text-align:right">16</td><td style="text-align:right">15.92</td><td style="text-align:right">58%</td></tr>
+<tr><td style="text-align:right">40s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">13.83</td><td style="text-align:right">20.38</td><td style="text-align:right">20.0</td><td style="text-align:right">1171</td><td style="text-align:right">403</td><td style="text-align:right">159</td><td style="text-align:right">15</td><td style="text-align:right">15.71</td><td style="text-align:right">48%</td></tr>
+<tr><td style="text-align:right">45s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">17.59</td><td style="text-align:right">23.19</td><td style="text-align:right">20.0</td><td style="text-align:right">1435</td><td style="text-align:right">493</td><td style="text-align:right">264</td><td style="text-align:right">13</td><td style="text-align:right">15.62</td><td style="text-align:right">43%</td></tr>
+<tr><td style="text-align:right">50s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">18.14</td><td style="text-align:right">26.32</td><td style="text-align:right">19.99</td><td style="text-align:right">1674</td><td style="text-align:right">462</td><td style="text-align:right">251</td><td style="text-align:right">22</td><td style="text-align:right">17.78</td><td style="text-align:right">50%</td></tr>
+<tr><td style="text-align:right">56s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">16.88</td><td style="text-align:right">23.68</td><td style="text-align:right">20.0</td><td style="text-align:right">1863</td><td style="text-align:right">535</td><td style="text-align:right">220</td><td style="text-align:right">19</td><td style="text-align:right">17.47</td><td style="text-align:right">48%</td></tr>
+<tr><td style="text-align:right">60s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">17.38</td><td style="text-align:right">21.43</td><td style="text-align:right">20.0</td><td style="text-align:right">2033</td><td style="text-align:right">578</td><td style="text-align:right">246</td><td style="text-align:right">12</td><td style="text-align:right">17.12</td><td style="text-align:right">48%</td></tr>
+<tr><td style="text-align:right">66s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">16.71</td><td style="text-align:right">21.66</td><td style="text-align:right">20.0</td><td style="text-align:right">2070</td><td style="text-align:right">566</td><td style="text-align:right">267</td><td style="text-align:right">17</td><td style="text-align:right">17.06</td><td style="text-align:right">46%</td></tr>
+<tr><td style="text-align:right">70s</td><td style="text-align:left">bots</td><td style="text-align:right">20</td><td style="text-align:right">14.76</td><td style="text-align:right">21.35</td><td style="text-align:right">20.0</td><td style="text-align:right">2088</td><td style="text-align:right">536</td><td style="text-align:right">216</td><td style="text-align:right">14</td><td style="text-align:right">15.91</td><td style="text-align:right">41%</td></tr>
+</tbody></table></div>
+<h2>Bots</h2>
+<div class="scroll"><table><thead><tr><th style="text-align:left">Bot</th><th style="text-align:left">Profile</th><th style="text-align:right">Moved (blocks)</th><th style="text-align:right">Deaths</th><th style="text-align:right">Waiting for terrain</th><th style="text-align:left">Left</th></tr></thead><tbody>
+<tr><td style="text-align:left">Bot_Test01</td><td style="text-align:left">explore</td><td style="text-align:right">270.2</td><td style="text-align:right">0</td><td style="text-align:right">0.1%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test02</td><td style="text-align:left">idle</td><td style="text-align:right">2.2</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test03</td><td style="text-align:left">farm</td><td style="text-align:right">10.6</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test04</td><td style="text-align:left">build</td><td style="text-align:right">64.0</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test05</td><td style="text-align:left">fight</td><td style="text-align:right">217.7</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test06</td><td style="text-align:left">explore</td><td style="text-align:right">266.1</td><td style="text-align:right">1</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test07</td><td style="text-align:left">idle</td><td style="text-align:right">2.3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test08</td><td style="text-align:left">fight</td><td style="text-align:right">193.1</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test09</td><td style="text-align:left">build</td><td style="text-align:right">37.5</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test10</td><td style="text-align:left">idle</td><td style="text-align:right">1.8</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test11</td><td style="text-align:left">explore</td><td style="text-align:right">193.3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test12</td><td style="text-align:left">fight</td><td style="text-align:right">159.9</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test13</td><td style="text-align:left">idle</td><td style="text-align:right">5.8</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test14</td><td style="text-align:left">explore</td><td style="text-align:right">76.6</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test15</td><td style="text-align:left">build</td><td style="text-align:right">78.2</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test16</td><td style="text-align:left">elytra</td><td style="text-align:right">1119.3</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test17</td><td style="text-align:left">explore</td><td style="text-align:right">142.7</td><td style="text-align:right">2</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test18</td><td style="text-align:left">idle</td><td style="text-align:right">0.0</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test19</td><td style="text-align:left">farm</td><td style="text-align:right">14.0</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+<tr><td style="text-align:left">Bot_Test20</td><td style="text-align:left">build</td><td style="text-align:right">0.0</td><td style="text-align:right">0</td><td style="text-align:right">0.0%</td><td style="text-align:left">at the end</td></tr>
+</tbody></table></div>
+<h2>Cleanup</h2>
+<p>20 bots removed, 0 player files deleted (bots are not saved, so usually 0), 20 name cache entries removed, 161 blocks restored, 1 mobs and 2 items removed. Bot files left on disk: 0.</p>
+</main>
+<footer class="wrap foot"><p>ServerStressTest is MIT licensed. <a href="https://github.com/Claniel/minecraft-server-stress-test">Source on GitHub</a>. Tuning help: <a href="https://claniel.github.io/minecraft-server-optimization/">Minecraft server optimization guide</a>.</p></footer>
+</body>
+</html>

@@ -10,6 +10,27 @@
 /stresstest start 50 mixed 5m
 ```
 
+![MSPT and bots online over time in a real CI run on Paper 26.3 with 20 bots](docs/demo.svg)
+
+## A real report
+
+This comes from a CI run: Paper 26.3 on a GitHub Actions runner (4 CPU threads, 3 GB heap, a fresh world), `/stresstest start 20 mixed 60s`. The plugin wrote:
+
+> **The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).**
+
+| Measure | Without bots | With bots |
+|---|---:|---:|
+| MSPT, mean | 1.59 ms | 16.24 ms |
+| MSPT, p95 of the worst window | | 44.59 ms |
+| TPS | 20.00 | 19.00 lowest |
+| Loaded chunks, peak | | 2088 |
+| Entities, peak | | 578 |
+| New chunks generated | | 2634 |
+| Blocks changed by bots | | 161 |
+| Bot logic, per tick | | 0.34 ms |
+
+The full report also has a row per 5 seconds with spark's numbers, where the tick time went (by part of the server and by plugin), what each bot did, the cleanup and hints: [Markdown](docs/demo/report.md), [JSON](docs/demo/report.json) or [on the site](https://claniel.github.io/minecraft-server-stress-test/report.html).
+
 ## Install
 
 Paper or Purpur 26.3 or 1.21.11. Put the jar in `plugins/` and restart:

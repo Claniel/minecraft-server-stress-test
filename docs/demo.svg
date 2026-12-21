@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" role="img" aria-labelledby="t d" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="t">MSPT and bots over time</title>
+<desc id="d">The server kept 20 TPS with up to 20 bots (mean 16.2 ms per tick, slowest window p95 44.6 ms).</desc>
+<rect width="880" height="360" rx="14" fill="#0f1512"/>
+<text x="64" y="30" fill="#e8efe9" font-size="17" font-weight="700">Paper 26.3: 20 bots, mixed profile</text>
+<text x="816" y="30" fill="#9db0a4" font-size="13" text-anchor="end">real CI run, one point every 5 s</text>
+<line x1="64" y1="294.0" x2="816" y2="294.0" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="298.0" fill="#9db0a4" font-size="12" text-anchor="end">0</text>
+<text x="824" y="298.0" fill="#5aa9e6" font-size="12">0</text>
+<line x1="64" y1="246.4" x2="816" y2="246.4" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="250.4" fill="#9db0a4" font-size="12" text-anchor="end">12</text>
+<text x="824" y="250.4" fill="#5aa9e6" font-size="12">5</text>
+<line x1="64" y1="198.8" x2="816" y2="198.8" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="202.8" fill="#9db0a4" font-size="12" text-anchor="end">24</text>
+<text x="824" y="202.8" fill="#5aa9e6" font-size="12">10</text>
+<line x1="64" y1="151.2" x2="816" y2="151.2" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="155.2" fill="#9db0a4" font-size="12" text-anchor="end">36</text>
+<text x="824" y="155.2" fill="#5aa9e6" font-size="12">15</text>
+<line x1="64" y1="103.6" x2="816" y2="103.6" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="107.6" fill="#9db0a4" font-size="12" text-anchor="end">48</text>
+<text x="824" y="107.6" fill="#5aa9e6" font-size="12">20</text>
+<line x1="64" y1="56.0" x2="816" y2="56.0" stroke="#26322c" stroke-width="1"/>
+<text x="56" y="60.0" fill="#9db0a4" font-size="12" text-anchor="end">60</text>
+<text x="824" y="60.0" fill="#5aa9e6" font-size="12">25</text>
+<text x="56" y="44" fill="#9db0a4" font-size="12" text-anchor="end">ms</text>
+<text x="824" y="44" fill="#5aa9e6" font-size="12">bots</text>
+<text x="64.0" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">0s</text>
+<text x="171.3" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">10s</text>
+<text x="278.6" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">20s</text>
+<text x="385.8" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">30s</text>
+<text x="493.1" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">40s</text>
+<text x="600.4" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">50s</text>
+<text x="707.7" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">60s</text>
+<text x="814.9" y="314" fill="#9db0a4" font-size="12" text-anchor="middle">70s</text>
+<rect x="64" y="56" width="107.3" height="238" fill="#ffffff" opacity="0.035"/>
+<text x="70" y="72" fill="#9db0a4" font-size="12">no bots</text>
+<polygon points="64.0,294.0 64.0,294.0 117.6,294.0 117.6,294.0 171.3,294.0 171.3,255.9 226.0,255.9 226.0,227.4 279.6,227.4 279.6,189.3 334.3,189.3 334.3,160.7 388.0,160.7 388.0,132.2 442.7,132.2 442.7,103.6 496.3,103.6 496.3,103.6 551.0,103.6 551.0,103.6 604.7,103.6 604.7,103.6 659.4,103.6 659.4,103.6 713.0,103.6 713.0,103.6 767.7,103.6 767.7,103.6 816.0,103.6 816.0,294.0" fill="#5aa9e6" opacity="0.16"/>
+<polyline points="64.0,294.0 117.6,294.0 117.6,294.0 171.3,294.0 171.3,255.9 226.0,255.9 226.0,227.4 279.6,227.4 279.6,189.3 334.3,189.3 334.3,160.7 388.0,160.7 388.0,132.2 442.7,132.2 442.7,103.6 496.3,103.6 496.3,103.6 551.0,103.6 551.0,103.6 604.7,103.6 604.7,103.6 659.4,103.6 659.4,103.6 713.0,103.6 713.0,103.6 767.7,103.6 767.7,103.6 816.0,103.6" fill="none" stroke="#5aa9e6" stroke-width="2" opacity="0.8"/>
+<line x1="64" y1="95.7" x2="816" y2="95.7" stroke="#ef6f5e" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="810" y="89.7" fill="#ef6f5e" font-size="12" text-anchor="end">50 ms = 20 TPS limit</text>
+<polyline points="117.6,263.4 171.3,290.8 226.0,117.1 279.6,158.5 334.3,181.7 388.0,204.5 442.7,169.8 496.3,213.2 551.0,202.0 604.7,189.6 659.4,200.1 713.0,209.0 767.7,208.1 816.0,209.3" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="117.6,284.3 171.3,291.5 226.0,238.2 279.6,219.6 334.3,235.8 388.0,237.5 442.7,224.2 496.3,239.1 551.0,224.2 604.7,222.0 659.4,227.0 713.0,225.1 767.7,227.7 816.0,235.5" fill="none" stroke="#7fdc6a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="64" y="337" width="14" height="4" rx="2" fill="#7fdc6a"/>
+<text x="84" y="343" fill="#e8efe9" font-size="12">MSPT mean</text>
+<rect x="194" y="337" width="14" height="4" rx="2" fill="#f2c14e"/>
+<text x="214" y="343" fill="#e8efe9" font-size="12">MSPT p95</text>
+<rect x="324" y="337" width="14" height="4" rx="2" fill="#5aa9e6"/>
+<text x="344" y="343" fill="#e8efe9" font-size="12">bots online</text>
+</svg>
