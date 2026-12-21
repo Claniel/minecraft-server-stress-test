@@ -33,10 +33,7 @@ jobs:
       - name: Build both bridges with paperweight, run the unit tests
         run: ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx3g build
       - name: Text rules (no long dashes)
-        run: |
-          if git grep -nP "\x{2014}|\x{2013}| -- " -- . ':!gradlew' ':!gradlew.bat' ':!tests/integration/download_server.py'; then
-            echo "found long dashes"; exit 1
-          fi
+        run: python3 tests/check_text.py
       - name: The jar has both bridges and no extra classes
         run: |
           ls -l plugin/build/libs
