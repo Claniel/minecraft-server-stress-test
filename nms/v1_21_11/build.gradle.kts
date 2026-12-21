@@ -2,7 +2,7 @@ plugins {
     id("io.papermc.paperweight.userdev")
 }
 
-val devBundle1_21_11: String by project
+val devBundle1_21_11 = providers.gradleProperty("devBundle1_21_11").get()
 
 dependencies {
     paperweight.paperDevBundle(devBundle1_21_11)
