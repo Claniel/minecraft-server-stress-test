@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft Server Stress Test: fake players for Paper and Purpur</title>
+<meta name="description" content="Stress test your Minecraft server with fake players. A Paper and Purpur plugin: bots walk, fly, mine, fight and chat while it measures MSPT, TPS, chunks and slow plugins, then writes a lag report.">
+<link rel="canonical" href="https://claniel.github.io/minecraft-server-stress-test/">
+<meta name="theme-color" content="#0b100d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ServerStressTest">
+<meta property="og:title" content="Minecraft Server Stress Test: fake players for Paper and Purpur">
+<meta property="og:description" content="Find out how many players your server can take. Bots walk, fly, mine, fight and chat; you get MSPT, TPS, chunks and the slowest plugins in one report.">
+<meta property="og:url" content="https://claniel.github.io/minecraft-server-stress-test/">
+<meta property="og:image" content="https://claniel.github.io/minecraft-server-stress-test/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minecraft Server Stress Test: fake players for Paper and Purpur">
+<meta name="twitter:description" content="Bots walk, fly, mine, fight and chat on your own server while the plugin measures the lag.">
+<meta name="twitter:image" content="https://claniel.github.io/minecraft-server-stress-test/social-preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ServerStressTest",
+      "alternateName": "Minecraft Server Stress Test",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Minecraft server plugin",
+      "operatingSystem": "Paper or Purpur 26.3 and 1.21.11 (Java 21 or 25)",
+      "description": "A Paper and Purpur plugin that stress tests a Minecraft server with fake players and writes a lag report with MSPT, TPS, chunks, entities, memory and the slowest plugins.",
+      "url": "https://claniel.github.io/minecraft-server-stress-test/",
+      "downloadUrl": "https://github.com/Claniel/minecraft-server-stress-test/releases/latest",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "author": {"@type": "Person", "name": "Claniel", "url": "https://github.com/Claniel"}
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "minecraft-server-stress-test",
+      "codeRepository": "https://github.com/Claniel/minecraft-server-stress-test",
+      "programmingLanguage": "Java",
+      "runtimePlatform": "Paper",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Can bots inflate my player count on server lists?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bots are removed from the server list ping and the query protocol, both the count and the player sample. CI checks this against a real server on every change."}},
+        {"@type": "Question", "name": "Which servers are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Paper and Purpur 26.3 and 1.21.11. Folia and Spigot are not supported; the plugin turns itself off there with a message that explains why."}},
+        {"@type": "Question", "name": "Do bots need Minecraft accounts?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bots exist only inside your server and never log in over the network, so they work in online mode and behind a proxy."}},
+        {"@type": "Question", "name": "Is anything left behind after a test?", "acceptedAnswer": {"@type": "Answer", "text": "Bots are never saved, their name cache entries are removed, changed blocks are put back and spawned mobs and drops are removed. Newly generated chunks stay, so test on a copy of your world."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">ServerStressTest</a>
+  <nav>
+    <a href="#install">Install</a>
+    <a href="#profiles">Profiles</a>
+    <a href="#report">Report</a>
+    <a href="#safety">Safety</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/Claniel/minecraft-server-stress-test">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Paper and Purpur plugin</p>
+      <h1>Minecraft server stress test with fake players</h1>
+      <p class="lead">Find out how many players your server can really take. Bots join your own server and walk, sprint, fly, mine, build, fight and chat, while the plugin measures MSPT, TPS, chunks, entities, memory and the slowest plugins.</p>
+      <p class="muted">At the end you get a report with the bot count where the server fell below 20 TPS, and hints for what to tune.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/Claniel/minecraft-server-stress-test/releases/latest">Download the jar</a>
+        <a class="btn" href="report.html">See a real report</a>
+        <a class="btn" href="https://github.com/Claniel/minecraft-server-stress-test">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="term-wrap">
+    <div class="term" aria-label="Console output of a stress test">
+      <div class="top"><i></i><i></i><i></i></div>
+<pre><span class="t-cmd">&gt; stresstest start 20 mixed 60s</span>
+<span class="t-red">[Stress test]</span> <span class="t-warn">Stress test started: 20 bots, profile
+mixed, 1m (plus 10s without bots first).</span>
+<span class="t-dim">[ServerStressTest] Bots will join as Bot_Test01 to
+Bot_Test20 in world world around 0, 0 (radius 81).</span>
+<span class="t-cmd">&gt; stresstest status</span>
+Test bots: 20 of 20 bots online, profile mixed, 29s left.
+Last 5s: MSPT 13.8 ms (p95 20.4), TPS 20.0, 1171
+chunks, 403 entities, 551 MB heap.
+<span class="t-red">[Stress test]</span> <span class="t-warn">Done. The server kept 20 TPS with up
+to 20 bots (mean 16.2 ms per tick, slowest window
+p95 44.6 ms).</span>
+<span class="t-red">[Stress test]</span> <span class="t-dim">Report: plugins/ServerStressTest/reports/
+20261221-211855-mixed-20.md and .json</span></pre>
+    </div>
+    <p class="term-note">Real console output from a CI run (Paper 26.3, GitHub Actions runner).</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in one line</h2>
+    <p>Paper or Purpur 26.3 or 1.21.11. Put the jar in <code>plugins/</code> and restart:</p>
+<pre><code>curl -fLo plugins/ServerStressTest.jar https://github.com/Claniel/minecraft-server-stress-test/releases/latest/download/ServerStressTest.jar</code></pre>
+    <p>Then, as an operator or in the console:</p>
+<pre><code>/stresstest start 20 mixed 60s
+/stresstest start 100 explore 10m radius=500
+/stresstest start 30 elytra 5m world=world_nether
+/stresstest stop</code></pre>
+    <p class="muted">10 seconds are measured without bots first, then bots join over 30 seconds and leave by themselves when the time is up. Best on a copy of your world: bots change blocks (put back afterwards) and explore, so new chunks are generated.</p>
+  </section>
+
+  <section id="profiles">
+    <h2>Test profiles</h2>
+    <p>The bots are real players on the server side: the server runs its normal code for them, from the join event to movement checks, chunk loading, block breaking, attacks, deaths and chat. The plugin plays the game client.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">idle</span><h3>AFK players</h3><p>Stand around and look about. The base cost of players: tab list, tracking and keep alive.</p></div>
+      <div class="card"><span class="tag">explore</span><h3>Exploring</h3><p>Walk and sprint outwards, each in its own direction. Chunk loading and world generation.</p></div>
+      <div class="card"><span class="tag">elytra</span><h3>Fast travel</h3><p>Fly in straight lines at elytra and rocket speed. The worst case for chunk generation.</p></div>
+      <div class="card"><span class="tag">build</span><h3>Mining and building</h3><p>Dig tunnels, bridge gaps, build walls. Block changes, drops, lighting and logging plugins.</p></div>
+      <div class="card"><span class="tag">fight</span><h3>Fighting mobs</h3><p>Hunt hostile mobs with a sword, and spawn a husk when there are none.</p></div>
+      <div class="card"><span class="tag">farm</span><h3>Farm visitors</h3><p>Wait at hoppers, furnaces, spawners and animal pens, so farms and redstone keep ticking.</p></div>
+      <div class="card"><span class="tag">chat</span><h3>Chat and commands</h3><p>Chat and run commands from your list, for chat, command and anti spam plugins.</p></div>
+      <div class="card"><span class="tag">mixed</span><h3>A realistic evening</h3><p>All of the above by weight: explore 30, idle 20, build 15, fight 15, farm 10, elytra 5, chat 5.</p></div>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>The lag report</h2>
+    <p>Every 5 seconds the plugin records MSPT (mean, 95th percentile, slowest tick), TPS, loaded and new chunks, entities, block entities, heap memory and what the bots did. A light sampler looks at the main thread during ticks and shows which plugins and which parts of the server use the time. spark's numbers are added too (spark comes with Paper and Purpur).</p>
+    <figure class="demo">
+      <a href="report.html"><img src="demo.svg" width="880" height="360" alt="Chart from a real CI run on Paper 26.3: mean MSPT goes from 1.6 ms without bots to 16.2 ms on average with up to 20 bots, the worst 5 second window has a p95 of 45 ms, and the lowest TPS is 19.0."></a>
+      <figcaption>A real report from CI: Paper 26.3 on a 4 thread GitHub Actions runner, 20 bots, <code>mixed</code> profile, 60 seconds.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>1.6 ms</b><span>MSPT without bots</span></div>
+      <div class="stat"><b>16.2 ms</b><span>MSPT with 20 bots</span></div>
+      <div class="stat"><b>2634</b><span>new chunks generated</span></div>
+      <div class="stat"><b>0.34 ms</b><span>bot logic per tick</span></div>
+    </div>
+    <p><a class="btn" href="report.html">Open the full sample report</a></p>
+  </section>
+
+  <section id="safety">
+    <h2>Safe by design</h2>
+    <p>This is a tool for testing your own server, and it is built so it cannot be used to fake player counts or to attack anyone.</p>
+    <ul class="checks">
+      <li><strong>Never in the server list.</strong> Bots are removed from the server list ping and the query protocol, both the count and the player sample. CI checks this from the outside on every change.</li>
+      <li><strong>Clearly marked.</strong> Names are always <code>Bot_&lt;base&gt;&lt;number&gt;</code>, and the tab list shows <code>[Bot] Test01</code> in gray. Only the base (letters and digits, up to 8) can be changed.</li>
+      <li><strong>No network.</strong> Bots have an in memory connection with no socket. The plugin has no networking code and cannot send bots to other servers or addresses.</li>
+      <li><strong>Hard limits.</strong> At most 500 bots and 2 hours per test, whatever the config says. Defaults: 100 bots, 30 minutes. Every test ends by itself.</li>
+      <li><strong>Visible.</strong> A console warning at the start and every minute, a red boss bar for operators, and operators only by default.</li>
+      <li><strong>Clean.</strong> Bots are never saved. Name cache entries, changed blocks, spawned mobs and drops are cleaned up, even after a crash.</li>
+    </ul>
+  </section>
+
+  <section id="servers">
+    <h2>Supported servers</h2>
+    <table>
+      <thead><tr><th>Server</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Paper 26.3 (Java 25)</td><td>Supported, tested in CI</td></tr>
+        <tr><td>Paper 1.21.11 (Java 21)</td><td>Supported, tested in CI</td></tr>
+        <tr><td>Purpur 26.3 and 1.21.11</td><td>Supported, tested in CI</td></tr>
+        <tr><td>Paper 26.4.1 alpha</td><td>Runs with a warning, tested in CI as experimental</td></tr>
+        <tr><td>Folia</td><td>Not supported: it ticks regions on many threads, the measurements assume one. The plugin turns itself off with a message.</td></tr>
+        <tr><td>Spigot, CraftBukkit</td><td>Not supported: bots use Paper internals and Paper tick events. The plugin turns itself off with a message.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Can bots inflate my player count on server lists?</summary><p>No. Bots are removed from the server list ping and the query protocol, both the count and the player sample. That is tested in CI against a real server on every change.</p></details>
+    <details><summary>How close is this to real players?</summary><p>Close on the server side, where lag comes from: same player code, same chunks, same events and plugins. Packets to bots are dropped instead of being encoded and sent, so real players cost a bit more on the network side. Treat the result as an upper limit and keep some headroom.</p></details>
+    <details><summary>Do bots need accounts or offline mode?</summary><p>No. Bots exist only inside your server and never log in over the network, so they work in online mode and behind Velocity or BungeeCord (install the plugin on the backend you want to test).</p></details>
+    <details><summary>Can I run it on my live server?</summary><p>You can, but bots cause real lag (that is the point) and change blocks while they run. A copy of the world on the same machine gives the same numbers without risk. <code>/stresstest stop</code> ends a test at any time.</p></details>
+    <details><summary>What is left after a test?</summary><p>Newly generated chunks, and data other plugins keep in a database (a permissions or economy database may have entries for the bots). Bot player files, name cache entries, changed blocks, mobs and drops are cleaned up.</p></details>
+    <details><summary>Does it work with spark?</summary><p>Yes. spark comes with Paper and Purpur, and its MSPT, TPS and CPU numbers are added to every sample. Run <code>/spark profiler start</code> during a test for a full profile.</p></details>
+  </section>
+
+  <section id="related">
+    <h2>Related projects</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://claniel.github.io/minecraft-server-optimization/">Minecraft server optimization guide</a></h3><p>Settings, JVM flags and plugin advice for Paper, Purpur and others. The report hints link here.</p></div>
+      <div class="card"><h3><a href="https://github.com/Claniel/minecraft-server-agent-skills">minecraft-server-agent-skills</a></h3><p>Skills for AI coding agents to set up, tune and debug Minecraft servers and plugins.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>ServerStressTest is free and MIT licensed. <a href="https://github.com/Claniel/minecraft-server-stress-test">Source</a> · <a href="https://github.com/Claniel/minecraft-server-stress-test/issues">Issues</a> · <a href="https://github.com/Claniel/minecraft-server-stress-test/discussions">Discussions</a></p>
+</footer>
+</body>
+</html>
