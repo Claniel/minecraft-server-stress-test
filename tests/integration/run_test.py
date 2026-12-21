@@ -359,6 +359,12 @@ def run(folder, out, expect_folia, expect_spark=False):
         summary["test2"] = {"report": os.path.basename(report2), "stopToReportSeconds": round(took, 1),
                             "peakBots": data2["summary"]["peakBots"]}
 
+        # The server corrects a bot now and then (knockback, a jump into a wall), but a
+        # stream of corrections means the bots fight the movement checks.
+        corrected = sum(1 for line in server.lines if "Bot_" in line and "moved too quickly" in line)
+        summary["movedTooQuicklyWarnings"] = corrected
+        check(corrected <= 10, f"bots rarely move too quickly for the server ({corrected} warnings)")
+
         server.stop()
         all_ids = ids + ids2
         check(not bot_files(folder, all_ids), "no bot files after the server stopped")
